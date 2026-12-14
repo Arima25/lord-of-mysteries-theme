@@ -1,0 +1,5 @@
+{
+  "name": "hooded-seer",
+  "owner": { "name": "Arima25" },
+  "plugins": [{ "name": "hooded-seer", "source": "./" }]
+}
