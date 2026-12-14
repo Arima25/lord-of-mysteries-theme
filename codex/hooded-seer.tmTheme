@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Hooded Seer</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict>
+      <key>background</key><string>#0A0D18</string>
+      <key>foreground</key><string>#E8E6F0</string>
+      <key>caret</key><string>#C9A54A</string>
+      <key>selection</key><string>#26387A</string>
+      <key>lineHighlight</key><string>#151B33</string>
+      <key>invisibles</key><string>#2A3566</string>
+    </dict></dict>
+    <dict><key>name</key><string>Comment</string><key>scope</key><string>comment</string>
+      <key>settings</key><dict><key>foreground</key><string>#6B7096</string><key>fontStyle</key><string>italic</string></dict></dict>
+    <dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, storage</string>
+      <key>settings</key><dict><key>foreground</key><string>#C9A54A</string></dict></dict>
+    <dict><key>name</key><string>String</string><key>scope</key><string>string</string>
+      <key>settings</key><dict><key>foreground</key><string>#7FB89A</string></dict></dict>
+    <dict><key>name</key><string>Number and constant</string><key>scope</key><string>constant, constant.numeric, constant.language</string>
+      <key>settings</key><dict><key>foreground</key><string>#9CC6FF</string></dict></dict>
+    <dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function</string>
+      <key>settings</key><dict><key>foreground</key><string>#D6E8FF</string></dict></dict>
+    <dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class</string>
+      <key>settings</key><dict><key>foreground</key><string>#E3C271</string></dict></dict>
+    <dict><key>name</key><string>Variable</string><key>scope</key><string>variable, variable.parameter</string>
+      <key>settings</key><dict><key>foreground</key><string>#D9C9A3</string></dict></dict>
+    <dict><key>name</key><string>Tag and invalid</string><key>scope</key><string>entity.name.tag, invalid</string>
+      <key>settings</key><dict><key>foreground</key><string>#D9706C</string></dict></dict>
+    <dict><key>name</key><string>Inserted</string><key>scope</key><string>markup.inserted</string>
+      <key>settings</key><dict><key>foreground</key><string>#7FB89A</string></dict></dict>
+    <dict><key>name</key><string>Deleted</string><key>scope</key><string>markup.deleted</string>
+      <key>settings</key><dict><key>foreground</key><string>#D9706C</string></dict></dict>
+  </array>
+</dict>
+</plist>

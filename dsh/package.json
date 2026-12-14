@@ -1,0 +1,24 @@
+{
+  "name": "dsh-hooded-seer",
+  "version": "0.1.0",
+  "description": "Hooded Seer mystery-horror skin for the DeepSeek Harness desktop app: midnight palette, animated original hooded figure, ambient sound.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": { "default": "./lib/index.js" },
+    "./client": { "default": "./client/client.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "client", "cordis.patch.yml", "README.md", "LICENSE"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "inject": ["@deepseek-ai/dsh-client-ui-theme"], "platform": "web" }
+  },
+  "engines": { "dsh": ">=0.2.0-rc.1 <0.3.0-0" },
+  "peerDependencies": { "@deepseek-ai/cordis": ">=4.0.1 <5.0.0", "react": "^18.2.0" },
+  "peerDependenciesMeta": { "@deepseek-ai/cordis": { "optional": true }, "react": { "optional": true } },
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "theme", "skin", "hooded-seer"],
+  "author": "Arima25",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Arima25/lord-of-mysteries-theme.git", "directory": "dsh" }
+}

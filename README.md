@@ -33,10 +33,33 @@ claude plugin install hooded-seer --marketplace Arima25/lord-of-mysteries-theme
 
 In the desktop app: click **+** next to the prompt box → **Plugins** → **Add marketplace** with `Arima25/lord-of-mysteries-theme` → **Add plugin**.
 
+## Other apps
+
+### Codex (colors only)
+
+The Codex app's official themes cover colors and fonts only, so Codex gets the palette without the backdrop or sound.
+
+- **Codex app:** open Settings → Appearance → Dark theme → **Import**, and paste the line in [`codex/hooded-seer.codex-theme.txt`](codex/hooded-seer.codex-theme.txt).
+- **Codex CLI** (syntax and diff colors): copy [`codex/hooded-seer.tmTheme`](codex/hooded-seer.tmTheme) to `~/.codex/themes/`, then add `theme = "hooded-seer"` under `[tui]` in `~/.codex/config.toml` (or pick it with `/theme`).
+
+### DeepSeek Harness (DSH)
+
+The [`dsh/`](dsh) folder is a DSH plugin with the palette, the animated backdrop and an ambient sound you switch on with the **○ Seer** chip beside the message box. **Ctrl+Alt+H** turns the skin on and off.
+
+```
+git clone https://github.com/Arima25/lord-of-mysteries-theme.git
+dsh plugin --profile desktop add ./lord-of-mysteries-theme/dsh
+```
+
+Then fully quit and reopen DSH. Keep the cloned folder: DSH links to it.
+
+> The DSH plugin is experimental and hasn't been tested against a live DSH install yet. Its plugin wiring follows the pattern used by [dsh-eva-skins](https://github.com/Iris-change/dsh-eva-skins) (MIT). Please open an issue if something looks off.
+
 ## Customize
 
 - `hooks/scene.ts` — the backdrop and figure (SVG)
 - `hooks/register.tsx` — colors, message style and sound
+- `dsh/client/client.js` — the DSH skin (`dsh/client/scene.svg` is the backdrop without its sky)
 
 ## Notes
 

@@ -1,0 +1,1 @@
+codex-theme-v1:{"codeThemeId":"tokyo-night","variant":"dark","theme":{"accent":"#c9a54a","surface":"#0a0d18","ink":"#e8e6f0","contrast":60,"opaqueWindows":false,"fonts":{"ui":null,"code":null},"semanticColors":{"diffAdded":"#5f9e7a","diffRemoved":"#c0504d","skill":"#7fa8e8"}}}
