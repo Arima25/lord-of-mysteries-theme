@@ -1,5 +1,9 @@
 # Hooded Seer — a mystery-horror theme for Claude
 
+![Hooded Seer backdrop: a faceless hooded figure holding a glowing orb in a dark, starry night](docs/preview.png)
+
+*Backdrop preview (still frame; in the app the stars twinkle, fog drifts and the figure blinks).*
+
 A dark theme for the Claude desktop app. An original, faceless hooded figure stands in the lower-right corner, holding a glowing orb, while fog drifts and stars flicker slowly. Every so often the figure blinks — and sometimes something else in the dark is watching too.
 
 暗色神秘恐怖主题：右下角是一个原创的无脸兜帽观测者，手托发光水晶球，雾气缓慢流动，星光闪烁。偶尔，黑暗里还有别的东西在看着你。
