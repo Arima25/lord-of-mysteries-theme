@@ -4,6 +4,10 @@
 
 *Backdrop preview (still frame; in the app the stars twinkle, fog drifts and the figure blinks).*
 
+The backdrop follows your local time: night (with a dim red moon), dusk, pre-dawn and overcast day.
+
+![The four time-of-day backdrops: night, dusk, pre-dawn and day](docs/preview-times.png)
+
 A dark theme for the Claude desktop app. An original, faceless hooded figure stands in the lower-right corner, holding a glowing orb, while fog drifts and stars flicker slowly. Every so often the figure blinks — and sometimes something else in the dark is watching too.
 
 暗色神秘恐怖主题：右下角是一个原创的无脸兜帽观测者，手托发光水晶球，雾气缓慢流动，星光闪烁。偶尔，黑暗里还有别的东西在看着你。
@@ -13,6 +17,8 @@ A dark theme for the Claude desktop app. An original, faceless hooded figure sta
 - **Colors** — midnight-blue surfaces, cold-gold accent, dark mode only
 - **Animated backdrop** — pure-vector scene with slow, non-flashing motion (reduced-motion friendly)
 - **Message style** — gold-edged user bubbles, dark parchment-like replies, serif headings
+- **Time of day** — the scene shifts between night, dusk, pre-dawn and day by your local clock (checked every 10 minutes)
+- **Status messages** — while Claude works, the status line shows lines like "The seer is watching…"
 - **Sound** — low ambient hum with distant chimes, plus cues for send, done, error and more (press the speaker in the session title bar to turn it on)
 
 ## Install
