@@ -1,7 +1,7 @@
 import type { Register, ThemeSetArgs, ThemeSound, ThemeStyle } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
-import { SCENE } from './scene'
+import { PALETTES, sceneFor, type Period } from './scene'
 
 // Midnight blue, cold gold eyes, electric orb light. Dark mode only.
 const { theme, problems } = makeColors({
@@ -78,10 +78,39 @@ const SOUND: ThemeSound = {
   },
 }
 
-const BASE: ThemeSetArgs = {
-  colors: theme,
-  backdrop: { scene: 'hooded-seer', glass: { blur: 20, tint: '#0a0d18', opacity: 0.7 } },
+// Night 21-4, pre-dawn 4-7, overcast day 7-17, dusk 17-21 (local time).
+const periodNow = (): Period => {
+  const hour = new Date().getHours()
+
+  if (hour >= 21 || hour < 4) return 'night'
+  if (hour < 7) return 'predawn'
+  if (hour < 17) return 'day'
+
+  return 'dusk'
 }
+
+const baseFor = (period: Period): ThemeSetArgs => ({
+  colors: theme,
+  backdrop: { scene: `hooded-seer-${period}`, glass: { blur: 20, tint: '#0a0d18', opacity: 0.7 } },
+})
+
+const SCENES = {
+  night: sceneFor(PALETTES.night),
+  predawn: sceneFor(PALETTES.predawn),
+  day: sceneFor(PALETTES.day),
+  dusk: sceneFor(PALETTES.dusk),
+} satisfies Record<Period, string>
+
+const WATCHING = [
+  'The seer is watching…',
+  'Something stirs in the fog…',
+  'The orb is reading the threads…',
+  'Listening to the quiet…',
+  'The hooded one is thinking…',
+  'Do not look away…',
+]
+
+const pick = (lines: readonly string[]): string => lines[Math.floor(Math.random() * lines.length)] ?? ''
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -91,18 +120,45 @@ export const register: Register = on => {
       $.ui.toast(unpainted)
     }
 
-    let set
+    let current = periodNow()
 
-    try {
-      set = await $.theme.set({ ...BASE, style: STYLE, sound: SOUND })
-    } catch (error) {
-      $.ui.log(String(error))
-      set = await $.theme.set(BASE)
+    const apply = async (period: Period) => {
+      try {
+        return await $.theme.set({ ...baseFor(period), style: STYLE, sound: SOUND })
+      } catch (error) {
+        $.ui.log(String(error))
+
+        return await $.theme.set(baseFor(period))
+      }
     }
+
+    const set = await apply(current)
 
     if (!set.isDrawn) {
       $.ui.status(set.reason)
     }
+
+    // Re-check the hour every ten minutes and repaint when the period changes.
+    $.clock.every(10 * 60 * 1000, () => {
+      const due = periodNow()
+
+      if (due !== current) {
+        current = due
+        void apply(due)
+      }
+    })
+
+    return next(e)
+  })
+
+  on('turn.start', ($, e, next) => {
+    $.ui.status(pick(WATCHING))
+
+    return next(e)
+  })
+
+  on('turn.complete', ($, e, next) => {
+    $.ui.status(undefined)
 
     return next(e)
   })
@@ -114,6 +170,9 @@ export const register: Register = on => {
 
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={SCENE} alt="A faceless hooded figure holding a glowing orb in drifting fog" />
+    const scene = String(e.props.scene ?? '').replace('hooded-seer-', '')
+    const source = scene in SCENES ? SCENES[scene as Period] : SCENES.night
+
+    return <Svg source={source} alt="A faceless hooded figure holding a glowing orb in drifting fog" />
   })
 }

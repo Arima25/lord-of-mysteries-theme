@@ -1,7 +1,18 @@
 // The Hooded Seer: an original faceless figure in a star-flecked cloak,
 // holding a glowing orb, half-lost in slow fog. Pure vector, slow motion only.
 
-export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+export type Palette = { sky0: string; sky1: string; sky2: string; fog: string; moon: boolean }
+
+export const PALETTES = {
+  night: { sky0: '#18224a', sky1: '#0d1228', sky2: '#05070f', fog: '#2b3768', moon: true },
+  dusk: { sky0: '#3d2a55', sky1: '#1f1a3c', sky2: '#0a0a1c', fog: '#5a3b66', moon: false },
+  predawn: { sky0: '#1f3d52', sky1: '#12212f', sky2: '#070d16', fog: '#3a5c6c', moon: false },
+  day: { sky0: '#2c3862', sky1: '#171e3a', sky2: '#0a0d1c', fog: '#4a5580', moon: false },
+} as const satisfies Record<string, Palette>
+
+export type Period = keyof typeof PALETTES
+
+export const sceneFor = (p: Palette): string => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
 <style>
 .twinkle { animation: twinkle 7s ease-in-out infinite; }
 .t2 { animation-delay: -2.3s; animation-duration: 9s; }
@@ -26,9 +37,9 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
 </style>
 <defs>
 <radialGradient id="sky" cx="0.78" cy="0.7" r="0.9">
-<stop offset="0" stop-color="#18224a"/>
-<stop offset="0.45" stop-color="#0d1228"/>
-<stop offset="1" stop-color="#05070f"/>
+<stop offset="0" stop-color="${p.sky0}"/>
+<stop offset="0.45" stop-color="${p.sky1}"/>
+<stop offset="1" stop-color="${p.sky2}"/>
 </radialGradient>
 <linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#26387a"/>
@@ -68,6 +79,7 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
 <circle class="twinkle t3" cx="1390" cy="300" r="1"/>
 <circle class="twinkle t4" cx="80" cy="460" r="1.2"/>
 </g>
+${p.moon ? '<g class="glow"><circle cx="300" cy="200" r="90" fill="#7a1f2a" opacity="0.18"/><circle cx="300" cy="200" r="44" fill="#8c2430" opacity="0.6"/></g>' : ''}
 <g class="watcher" fill="#d8b35a">
 <ellipse cx="170" cy="610" rx="6" ry="2.2"/>
 <ellipse cx="204" cy="610" rx="6" ry="2.2"/>
@@ -109,7 +121,7 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
 <path class="arc a2" d="M274 602 L248 630 L256 642 L230 672"/>
 </g>
 </svg>
-<g filter="url(#blur40)" fill="#2b3768">
+<g filter="url(#blur40)" fill="${p.fog}">
 <ellipse class="fogA" cx="400" cy="980" rx="520" ry="110" opacity="0.45"/>
 <ellipse class="fogB" cx="1200" cy="1000" rx="600" ry="120" opacity="0.5"/>
 <ellipse class="fogA" cx="900" cy="1040" rx="700" ry="90" opacity="0.35"/>
